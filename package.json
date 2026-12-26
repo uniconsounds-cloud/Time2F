@@ -1,0 +1,13 @@
+{
+  "name": "time2f",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Time2F — เว็บแอป F สินค้าสำหรับผู้ขายและผู้ซื้อในกลุ่มเฟซบุ๊ก",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node server/test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

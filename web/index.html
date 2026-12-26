@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1877f2" />
+    <title>Time2F — รอบขายสินค้า</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <div class="brand-row">
+          <span class="brand-badge">Time2F</span>
+          <span id="liveBadge" class="live-badge" aria-live="polite">
+            <span class="live-dot"></span>
+            <span id="liveText">กำลังเชื่อมต่อ</span>
+          </span>
+        </div>
+        <h1 id="shopName" class="shop-name">กำลังโหลดร้านค้า...</h1>
+        <p id="roundTitle" class="round-title"></p>
+        <p id="roundNote" class="round-note" hidden></p>
+      </header>
+
+      <section id="countdownCard" class="countdown-card is-waiting" aria-live="polite">
+        <div class="countdown-meta">
+          <span id="countdownLabel" class="countdown-label">เปิดให้กด F ใน</span>
+          <span id="openTimeText" class="open-time">—</span>
+        </div>
+        <div id="countdownTimer" class="countdown-timer">--:--</div>
+        <p id="countdownHint" class="countdown-hint">
+          ปุ่ม F จะเปิดพร้อมกันทุกเครื่องเมื่อถึงเวลา
+        </p>
+      </section>
+
+      <section class="buyer-card" aria-label="ชื่อผู้ซื้อ">
+        <div class="buyer-header">
+          <div>
+            <label for="buyerNameInput" class="buyer-label">ชื่อที่ใช้ในเฟซบุ๊ก</label>
+            <p class="buyer-sub">ไม่ต้องล็อกอิน กรอกแค่ชื่อก่อนกด F ครั้งแรก</p>
+          </div>
+          <button id="editNameBtn" type="button" class="link-btn" hidden>เปลี่ยนชื่อ</button>
+        </div>
+
+        <form id="buyerNameForm" class="buyer-form">
+          <input
+            id="buyerNameInput"
+            type="text"
+            maxlength="60"
+            placeholder="เช่น สมชาย ใจดี"
+            autocomplete="nickname"
+            enterkeyhint="done"
+          />
+          <button type="submit" class="save-name-btn">บันทึก</button>
+        </form>
+
+        <div id="buyerSavedRow" class="buyer-saved" hidden>
+          <span>กด F ในชื่อ: <strong id="buyerSavedName"></strong></span>
+        </div>
+
+        <p id="buyerNameError" class="field-error" role="alert" hidden></p>
+      </section>
+
+      <section id="summaryStrip" class="summary-strip" hidden aria-live="polite">
+        <div class="summary-chip is-won">
+          <span>ได้สินค้าแล้ว</span>
+          <strong id="wonCountText">0</strong>
+        </div>
+        <div class="summary-chip is-waitlist">
+          <span>คิวสำรอง</span>
+          <strong id="waitlistCountText">0</strong>
+        </div>
+      </section>
+
+      <section class="items-section" aria-label="รายการสินค้า">
+        <div class="section-head">
+          <h2>รายการสินค้า</h2>
+          <span id="itemCountText" class="item-count"></span>
+        </div>
+
+        <div id="itemsList" class="items-list">
+          <div class="loading-card">กำลังโหลดรายการสินค้า...</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Time2F — เซิร์ฟเวอร์กลางเป็นผู้ตัดสินลำดับการกด F</p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

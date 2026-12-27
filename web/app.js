@@ -49,6 +49,9 @@
     submittingItemIds: new Set(),
     pendingItemId: null,
     eventSource: null,
+    realtimeChannel: null,
+    refreshTimer: null,
+    pollTimer: null,
     toastTimer: null,
   };
 
@@ -497,11 +500,98 @@
     els.buyerNameInput.focus();
   });
 
+  function scheduleRefresh() {
+    clearTimeout(state.refreshTimer);
+    state.refreshTimer = setTimeout(() => {
+      fetchRound().catch(() => {
+        setLiveStatus(false);
+      });
+    }, 180);
+  }
+
+  function startPollingFallback(intervalMs = 3500) {
+    if (state.pollTimer) return;
+    state.pollTimer = setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      fetchRound().catch(() => {
+        // Ignore transient network errors
+      });
+    }, intervalMs);
+  }
+
+  async function connectSupabaseRealtime(supabaseUrl, supabaseAnonKey) {
+    try {
+      const { createClient } = await import(
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+      );
+      const client = createClient(supabaseUrl, supabaseAnonKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+
+      const channel = client
+        .channel(`time2f-round-${roundId}`)
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'claims',
+            filter: `round_id=eq.${roundId}`,
+          },
+          () => scheduleRefresh()
+        )
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'items',
+            filter: `round_id=eq.${roundId}`,
+          },
+          () => scheduleRefresh()
+        )
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            setLiveStatus(true);
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            setLiveStatus(false);
+            startPollingFallback(4000);
+          }
+        });
+
+      state.realtimeChannel = channel;
+    } catch {
+      setLiveStatus(false);
+      startPollingFallback(3500);
+    }
+  }
+
+  async function setupRealtime() {
+    try {
+      const res = await fetch('/api/config', { cache: 'no-store' });
+      if (!res.ok) throw new Error('config fetch failed');
+      const config = await res.json();
+
+      if (config.mode === 'supabase' && config.supabaseUrl && config.supabaseAnonKey) {
+        await connectSupabaseRealtime(config.supabaseUrl, config.supabaseAnonKey);
+        return;
+      }
+      if (config.mode === 'supabase_polling') {
+        setLiveStatus(true);
+        startPollingFallback(3000);
+        return;
+      }
+    } catch {
+      // Default to local SSE mode below
+    }
+    connectEvents();
+  }
+
   async function init() {
     renderBuyerNameSection(false);
     try {
       await fetchRound();
-      connectEvents();
+      setupRealtime();
       setInterval(renderCountdown, 250);
     } catch (err) {
       els.shopName.textContent = 'ไม่พบรอบขาย';

@@ -12,7 +12,21 @@
   - บันทึกสถานะลง `server/data/state.json` (ข้ามได้ด้วย `DISABLE_PERSISTENCE=1`)
 - `supabase-schema.sql` โครงตาราง Postgres (`rounds`, `items`, `claims`) และฟังก์ชัน
   `claim_item(...)` แบบ `SELECT ... FOR UPDATE` สำหรับย้ายขึ้น Supabase ในขั้นที่ 5
+- `supabase-seed-demo.sql` สคริปต์สร้าง/รีเซ็ตรอบขายตัวอย่าง `demo` บน Supabase
 - `test.js` ชุดทดสอบอัตโนมัติ (ก่อนเวลาเปิด, ชื่อว่าง, กดพร้อมกัน 2 เครื่อง, กดซ้ำ, รีเฟรชสถานะ)
+
+## โค้ด Vercel Serverless (`api/`)
+
+เมื่อ deploy ขึ้น Vercel จะเรียกฟังก์ชันใน `api/` เชื่อมกับ Supabase โดยตรง (ไม่ต้องรัน `server/index.js`):
+- `GET /api/health` — ตรวจสถานะเซิร์ฟเวอร์
+- `GET /api/config` — ส่งโหมด (`supabase` / `local`) และเฉพาะ public URL + anon key
+- `GET /api/rounds/:roundId?buyerToken=...` — ดึงข้อมูลรอบขายและสถานะตัวเอง (ไม่เปิดเผย `buyer_token` ของคนอื่น)
+- `POST /api/rounds/:roundId/items/:itemId/claim` — เรียก RPC `claim_item` แบบ atomic
+
+Environment Variables ที่ต้องตั้งใน Vercel:
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (public — ใช้กับ Realtime ฝั่งเว็บ)
+- `SUPABASE_SERVICE_ROLE_KEY` (secret — ใช้เฉพาะฝั่ง API server เท่านั้น)
 
 ## API หลัก
 

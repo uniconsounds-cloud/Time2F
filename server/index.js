@@ -266,6 +266,11 @@ function createServer() {
       return sendJson(res, 200, { ok: true, serverNow: Date.now() });
     }
 
+    // Runtime config (local mode uses SSE; Vercel mode uses Supabase Realtime)
+    if (req.method === 'GET' && pathname === '/api/config') {
+      return sendJson(res, 200, { mode: 'local' });
+    }
+
     // GET /api/rounds/:roundId
     const roundMatch = pathname.match(/^\/api\/rounds\/([a-zA-Z0-9_-]+)$/);
     if (req.method === 'GET' && roundMatch) {

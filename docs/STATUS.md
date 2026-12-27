@@ -19,12 +19,15 @@
       `server/supabase-schema.sql`, `server/test.js`) และอัปเดตการตลาดแล้ว (26 ธ.ค. 2026)
 - [x] ตัดสินใจแยก Organization บน Supabase ออกจาก EA ใช้แพลน Free ($0) ช่วงพัฒนา/ทดลอง
       และศุภกรสร้างโปรเจกต์ Time2F บน Supabase แล้ว (26 ธ.ค. 2026)
+- [x] ศุภกรรัน SQL schema และเปิด `supabase_realtime` ให้ตาราง `claims` และ `items` แล้ว (27 ธ.ค. 2026)
+- [x] Gemini ปรับโค้ดรองรับ Vercel + Supabase จริง (`vercel.json`, `api/`,
+      `server/supabase-seed-demo.sql`, อัปเดต `web/app.js` ใช้ Supabase Realtime) (27 ธ.ค. 2026)
 
 ## ขั้นต่อไป
 
-- [ ] ศุภกรรัน `server/supabase-schema.sql` ใน Supabase SQL Editor และเตรียม Project URL / anon key (เก็บไว้นอก repo)
-- [ ] Gemini ปรับโค้ดให้พร้อม deploy ขึ้น Vercel และเชื่อมต่อ Supabase จริง (API + Realtime)
-- [ ] เชื่อม Vercel กับ GitHub ใส่ Environment Variables และขึ้นหน้าเว็บทดสอบบน `*.vercel.app`
+- [ ] ศุภกรรัน `server/supabase-seed-demo.sql` ใน Supabase SQL Editor เพื่อสร้างรอบ `demo`
+- [ ] เชื่อม Vercel กับ GitHub ใส่ Environment Variables (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) และ Deploy
+- [ ] ทดสอบบนมือถือจริงผ่านลิงก์ `*.vercel.app` (ลองกด F พร้อมกัน 2 เครื่อง)
 - [ ] จดโดเมน time2f.co และผูกเข้า Vercel
 - [ ] สร้างแอป Meta for Developers ขอสิทธิ์ล็อกอิน Facebook ส่ง App Review
 - [ ] JK/Gemini ทำสเปกและโค้ดงานชิ้นที่ 2 หน้าสรุปผู้ซื้อและรหัสยืนยัน

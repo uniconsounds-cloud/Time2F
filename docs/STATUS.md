@@ -15,14 +15,19 @@
       JK ดึงลงมาตรวจแล้ว (26 ธ.ค. 2026)
 - [x] JK เขียนสเปกงานชิ้นที่ 1 หน้ารอบขายผู้ซื้อ
       (`docs/spec-01-buyer-round-page.md`)
+- [x] Gemini เขียนโค้ดหน้ารอบขายผู้ซื้อตามสเปกชิ้นที่ 1 (`web/`, `server/`,
+      `server/supabase-schema.sql`, `server/test.js`) และอัปเดตการตลาดแล้ว (26 ธ.ค. 2026)
+- [x] ตัดสินใจแยก Organization บน Supabase ออกจาก EA ใช้แพลน Free ($0) ช่วงพัฒนา/ทดลอง
+      และศุภกรสร้างโปรเจกต์ Time2F บน Supabase แล้ว (26 ธ.ค. 2026)
 
 ## ขั้นต่อไป
 
-- [ ] Gemini เขียนโค้ดหน้ารอบขายผู้ซื้อตามสเปกชิ้นที่ 1 อัปขึ้น repo ให้ JK ตรวจ
-- [ ] จดโดเมน time2f.co
-- [ ] สร้างโปรเจกต์ Supabase และเชื่อม Vercel ขึ้นหน้าเว็บเปล่าที่โดเมนจริง
+- [ ] ศุภกรรัน `server/supabase-schema.sql` ใน Supabase SQL Editor และเตรียม Project URL / anon key (เก็บไว้นอก repo)
+- [ ] Gemini ปรับโค้ดให้พร้อม deploy ขึ้น Vercel และเชื่อมต่อ Supabase จริง (API + Realtime)
+- [ ] เชื่อม Vercel กับ GitHub ใส่ Environment Variables และขึ้นหน้าเว็บทดสอบบน `*.vercel.app`
+- [ ] จดโดเมน time2f.co และผูกเข้า Vercel
 - [ ] สร้างแอป Meta for Developers ขอสิทธิ์ล็อกอิน Facebook ส่ง App Review
-- [ ] JK เขียนสเปกหน้ารอบขายผู้ซื้อ Gemini เขียนโค้ดตามสเปก
+- [ ] JK/Gemini ทำสเปกและโค้ดงานชิ้นที่ 2 หน้าสรุปผู้ซื้อและรหัสยืนยัน
 
 ## เกณฑ์ไปต่อหลังเปิดทดลอง
 
